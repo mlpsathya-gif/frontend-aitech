@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Petopia – Checkout</title>
+
+  <style>
+    /* [Previous styles remain same until modal section] */
+    *{margin:0;padding:0;box-sizing:border-box;font-family:"Poppins",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;}
+    body{min-height:100vh;background:radial-gradient(circle at top left,#61dafb,#8e54e9 45%,#fd5fd3);color:#111827;}
+    a{text-decoration:none;color:inherit;}
+    .page{max-width:1100px;margin:0 auto;padding:24px 18px 50px;}
+    header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;color:#f9fafb;}
+    .brand{font-weight:800;letter-spacing:0.1em;font-size:1.1rem;}
+    .back-btn{padding:6px 14px;border-radius:999px;border:none;cursor:pointer;font-size:0.85rem;background:#e5e7eb;color:#111827;}
+    .layout{display:grid;grid-template-columns:1.7fr 1.3fr;gap:18px;}@media(max-width:900px){.layout{grid-template-columns:1fr;}}
+    .card{background:rgba(255,255,255,0.97);border-radius:24px;padding:18px 18px 20px;box-shadow:0 18px 34px rgba(15,23,42,0.4);}
+    h1{font-size:1.5rem;margin-bottom:6px;}p.lead{font-size:0.88rem;color:#6b7280;margin-bottom:10px;}
+    .service-list{display:flex;flex-direction:column;gap:10px;margin-top:8px;font-size:0.84rem;}
+    .service-row{display:grid;grid-template-columns:1.7fr 0.8fr 0.8fr auto;gap:8px;align-items:center;padding:8px 8px;border-radius:14px;background:#f9fafb;box-shadow:0 6px 12px rgba(15,23,42,0.12);}
+    .service-main{display:flex;flex-direction:column;gap:2px;}.service-name{font-weight:600;}.service-meta{font-size:0.75rem;color:#9ca3af;}
+    .price{font-weight:600;}.qty{display:flex;align-items:center;gap:6px;}.qty button{width:22px;height:22px;border-radius:999px;border:none;background:#e5e7eb;cursor:pointer;font-size:0.8rem;}
+    .qty span{min-width:16px;text-align:center;font-size:0.8rem;}.cart-actions button{padding:5px 10px;border-radius:999px;border:none;font-size:0.72rem;cursor:pointer;}
+    .btn-cart{background:#fee2e2;color:#b91c1c;}.btn-wish{background:#e0f2fe;color:#0369a1;margin-left:4px;}
+    .summary{margin-top:14px;padding-top:10px;border-top:1px dashed #e5e7eb;display:flex;justify-content:space-between;font-size:0.86rem;}
+    .summary strong{font-size:0.98rem;}
+    .pay-title{font-size:0.95rem;font-weight:600;margin-bottom:6px;}.pay-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:6px;font-size:0.8rem;}
+    .pay-card{background:#f9fafb;border-radius:16px;padding:10px;box-shadow:0 6px 12px rgba(15,23,42,0.12);display:flex;flex-direction:column;gap:4px;cursor:pointer;border:2px solid transparent;transition:all 0.15s;}
+    .pay-card.active{border-color:#3b82f6;box-shadow:0 10px 18px rgba(37,99,235,0.35);}.pay-top{display:flex;align-items:center;gap:8px;}
+    .pay-logo{width:26px;height:26px;border-radius:8px;background:#eef2ff;display:flex;align-items:center;justify-content:center;font-size:0.9rem;}
+    .pay-type{font-weight:600;}.pay-note{font-size:0.74rem;color:#6b7280;}
+    .pay-btn{margin-top:12px;width:100%;padding:9px 16px;border-radius:999px;border:none;background:linear-gradient(135deg,#3fd0ff,#ff34d2);color:#fff;font-size:0.9rem;font-weight:600;cursor:pointer;box-shadow:0 12px 24px rgba(0,0,0,0.25);}
+    .history-title{font-size:0.95rem;font-weight:600;margin-bottom:6px;}.history-list{font-size:0.78rem;color:#4b5563;display:flex;flex-direction:column;gap:6px;max-height:160px;overflow-y:auto;padding-right:4px;}
+    .history-item{background:#f9fafb;border-radius:10px;padding:6px 8px;}.history-item strong{font-size:0.8rem;}.history-meta{font-size:0.72rem;color:#9ca3af;}
+
+    /* QR SCANNER */
+    .qr-section{margin-top:16px;border-top:1px solid #e5e7eb;padding-top:12px;}
+    .qr-title{font-size:0.88rem;font-weight:600;margin-bottom:8px;color:#111827;}
+    .qr-container{width:100%;height:140px;background:linear-gradient(45deg,#f3f4f6 25%,transparent 25%),linear-gradient(-45deg,#f3f4f6 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#f3f4f6 75%),linear-gradient(-45deg,transparent 75%,#f3f4f6 75%);background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0px;border-radius:12px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+    .qr-glow{position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(90deg,transparent,rgba(63,208,255,0.3),transparent);animation:qrScan 2s infinite;}
+    @keyframes qrScan{0%{transform:translateX(-100%);}100%{transform:translateX(100%);}}
+    .qr-inner{width:80px;height:80px;border:3px solid #10b981;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:2rem;background:rgba(255,255,255,0.9);}
+    .qr-text{font-size:0.75rem;color:#6b7280;text-align:center;margin-top:6px;}
+
+    /* MODAL */
+    .modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,0.58);display:none;align-items:center;justify-content:center;z-index:50;}
+    .modal{width:340px;max-width:95%;background:#f9fafb;border-radius:22px;padding:20px;box-shadow:0 20px 40px rgba(0,0,0,0.5);font-size:0.82rem;}
+    .modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
+    .modal-title{font-weight:600;font-size:1rem;}
+    .modal-close{border:none;background:transparent;font-size:1.2rem;cursor:pointer;}
+    .modal-amount{font-size:1.2rem;font-weight:700;margin-bottom:4px;}
+    .modal-sub{font-size:0.78rem;color:#6b7280;margin-bottom:14px;}
+    .pin-inputs{display:flex;gap:10px;margin:12px 0 16px;justify-content:center;}
+    .pin-input{width:45px;height:45px;border:2px solid #d1d5db;border-radius:10px;font-size:1.2rem;text-align:center;font-weight:600;background:#fff;transition:all 0.2s;}
+    .pin-input:focus{outline:none;border-color:#3fd0ff;box-shadow:0 0 0 3px rgba(63,208,255,0.2);}
+    .modal-btn{width:100%;padding:10px 16px;border-radius:999px;border:none;background:#22c55e;color:#fff;font-weight:600;cursor:pointer;font-size:0.9rem;}
+    .modal-info{font-size:0.72rem;color:#9ca3af;margin-top:8px;text-align:center;}
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="brand">PETOPIA CHECKOUT</div>
+      <button class="back-btn" onclick="window.location.href='home.html'">⬅ Back to Home</button>
+    </header>
+
+    <div class="layout">
+      <!-- LEFT: CART -->
+      <div class="card">
+        <h1>Review Your Services</h1>
+        <p class="lead">Adjust quantity and proceed to payment</p>
+
+        <div class="service-list" id="serviceList">
+          <!-- Services will be populated by JS -->
+        </div>
+
+        <div class="summary">
+          <div>Total Amount</div>
+          <div><strong id="totalAmount">₹0</strong></div>
+        </div>
+      </div>
+
+      <!-- RIGHT: PAYMENT -->
+      <div class="card">
+        <div class="pay-title">Choose Payment Method</div>
+        <div class="pay-grid">
+          <div class="pay-card active" onclick="selectPay(this,'GPay')">
+            <div class="pay-top"><div class="pay-logo">G</div><div><div class="pay-type">Google Pay</div><div class="pay-note">UPI • Instant</div></div></div>
+          </div>
+          <div class="pay-card" onclick="selectPay(this,'PhonePe')">
+            <div class="pay-top"><div class="pay-logo">P</div><div><div class="pay-type">PhonePe</div><div class="pay-note">UPI • Cashback</div></div></div>
+          </div>
+          <div class="pay-card" onclick="selectPay(this,'Card')">
+            <div class="pay-top"><div class="pay-logo">💳</div><div><div class="pay-type">Cards</div><div class="pay-note">Visa/MC/Rupay</div></div></div>
+          </div>
+          <div class="pay-card" onclick="selectPay(this,'COD')">
+            <div class="pay-top"><div class="pay-logo">₹</div><div><div class="pay-type">Cash on Delivery</div><div class="pay-note">Pay at service</div></div></div>
+          </div>
+        </div>
+
+        <button class="pay-btn" onclick="openPaymentModal()">Pay ₹<span id="payAmount">0</span></button>
+
+        <!-- GPAY QR SCANNER -->
+<div class="qr-section">
+  <div class="qr-title">OR Scan QR Code</div>
+  <div style="width:100%;height:140px;border-radius:12px;background:#f9fafb;display:flex;align-items:center;justify-content:center;border:2px dashed #d1d5db;">
+    <img src="https://i.pinimg.com/736x/fd/55/bd/fd55bd8f1bc253c8e23fea36bdc9e02b.jpg" alt="GPay QR" style="max-width:100px;max-height:200px;border-radius:8px;">
+  </div>
+  <div style="font-size:0.75rem;color:#6b7280;text-align:center;margin-top:6px;">
+    Open GPay / PhonePe → Scan & Pay (Demo)
+  </div>
+</div>
+
+
+        <!-- HISTORY -->
+        <div style="margin-top:16px;">
+          <div class="history-title">Recent Transactions</div>
+          <div id="historyList" class="history-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PIN MODAL -->
+  <div id="modalBackdrop" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title" id="modalTitle">Pay with GPay</div>
+        <button class="modal-close" onclick="closePaymentModal()">×</button>
+      </div>
+      <div class="modal-amount" id="modalAmount">₹0</div>
+      <div class="modal-sub" id="modalSub">Enter 4-digit UPI PIN</div>
+      <div class="pin-inputs" id="pinInputs"></div>
+      <button class="modal-btn" onclick="processPayment()">Complete Payment</button>
+      <div class="modal-info">Demo only - No real charges</div>
+    </div>
+  </div>
+
+  <script>
+    let selectedMethod = 'GPay';
+    let pinValue = '';
+    let orderIdCounter = 1003;
+    const services = [
+      {name:'Home Grooming', meta:'Bath + Haircut', price:799},
+      {name:'Vet Home Visit', meta:'Checkup + Tests', price:999},
+      {name:'Dental Cleaning', meta:'Full mouth care', price:1299},
+      {name:'Vaccination', meta:'Core vaccines', price:599}
+    ];
+
+    // Initialize page
+    function init(){
+      renderServices();
+      recalcTotal();
+    }
+
+    function renderServices(){
+      const list = document.getElementById('serviceList');
+      list.innerHTML = services.map((service,i)=>`
+        <div class="service-row" data-price="${service.price}" data-index="${i}">
+          <div class="service-main">
+            <div class="service-name">${service.name}</div>
+            <div class="service-meta">${service.meta}</div>
+          </div>
+          <div class="price">₹${service.price}</div>
+          <div class="qty">
+            <button onclick="changeQty(this,-1)">−</button>
+            <span>1</span>
+            <button onclick="changeQty(this,1)">+</button>
+          </div>
+          <div class="cart-actions">
+            <button class="btn-cart" onclick="removeService(this)">Remove</button>
+            <button class="btn-wish">♥</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function changeQty(btn,delta){
+      const row = btn.closest('.service-row');
+      const span = row.querySelector('.qty span');
+      let q = parseInt(span.textContent) + delta;
+      if(q < 0) q = 0;
+      if(q === 0) removeService(btn);
+      else span.textContent = q;
+      recalcTotal();
+    }
+
+    function removeService(btn){
+      btn.closest('.service-row').remove();
+      recalcTotal();
+    }
+
+    function recalcTotal(){
+      const rows = document.querySelectorAll('.service-row');
+      let total = 0;
+      rows.forEach(row=>{
+        const price = parseInt(row.getAttribute('data-price'));
+        const qty = parseInt(row.querySelector('.qty span').textContent);
+        total += price * qty;
+      });
+      document.getElementById('totalAmount').textContent = '₹' + total;
+      document.getElementById('payAmount').textContent = total;
+      document.getElementById('modalAmount').textContent = '₹' + total;
+    }
+
+    function selectPay(card,method){
+      document.querySelectorAll('.pay-card').forEach(c=>c.classList.remove('active'));
+      card.classList.add('active');
+      selectedMethod = method;
+    }
+
+    function openPaymentModal(){
+      pinValue = '';
+      document.getElementById('modalTitle').textContent = `Pay with ${selectedMethod}`;
+      document.getElementById('modalSub').textContent = selectedMethod.includes('Pay') || selectedMethod === 'PhonePe' ? 'UPI ID: petopia@upi' : selectedMethod === 'Card' ? 'Card: •••• 5678' : 'Confirm COD order';
+      renderPinInputs();
+      document.getElementById('modalBackdrop').style.display = 'flex';
+    }
+
+    function closePaymentModal(){
+      document.getElementById('modalBackdrop').style.display = 'none';
+    }
+
+    function renderPinInputs(){
+      const container = document.getElementById('pinInputs');
+      container.innerHTML = '<input class="pin-input" maxlength="1" type="password" autofocus>' + 
+                           '<input class="pin-input" maxlength="1" type="password">' + 
+                           '<input class="pin-input" maxlength="1" type="password">' + 
+                           '<input class="pin-input" maxlength="1" type="password">';
+      
+      const inputs = container.querySelectorAll('.pin-input');
+      inputs.forEach((input,i)=>{
+        input.addEventListener('input',(e)=>{
+          if(e.target.value.length === 1 && i < 3){
+            inputs[i+1].focus();
+          }
+          pinValue = Array.from(inputs).map(inp=>inp.value).join('');
+        });
+        input.addEventListener('keydown',(e)=>{
+          if(e.key === 'Backspace' && i > 0 && !input.value){
+            inputs[i-1].focus();
+          }
+        });
+      });
+    }
+
+    function processPayment(){
+      if(selectedMethod === 'COD' || pinValue.length === 4){
+        // Fake success
+        const total = document.getElementById('totalAmount').textContent;
+        const history = document.getElementById('historyList');
+        const item = document.createElement('div');
+        item.className = 'history-item';
+        item.innerHTML = `
+          <strong>#${orderIdCounter++} • Services • ${total} • ${selectedMethod}</strong>
+          <div class="history-meta">Just now • ✅ Success</div>
+        `;
+        history.prepend(item);
+        closePaymentModal();
+        recalcTotal();
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>

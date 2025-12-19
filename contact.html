@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Petopia – Contact</title>
+
+  <!-- Font + Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:"Nunito",system-ui,-apple-system,sans-serif;}
+
+    body{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:20px 10px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    /* background video */
+    .bg-video{
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      z-index:-2;
+    }
+
+    /* purple overlay so theme same & text readable */
+    .bg-overlay{
+      position:fixed;
+      inset:0;
+      background:linear-gradient(135deg,rgba(91,95,189,0.85),rgba(24,24,39,0.9));
+      z-index:-1;
+    }
+
+    .card{
+      width:100%;
+      max-width:420px;
+      background:rgba(15,23,42,0.82);
+      border-radius:24px;
+      padding:20px 20px 18px;
+      box-shadow:0 20px 50px rgba(0,0,0,0.7);
+      text-align:center;
+      border:1px solid rgba(148,163,184,0.4);
+      color:#f9fafb;
+    }
+
+    .card h1{
+      font-size:1.5rem;
+      margin-bottom:4px;
+      letter-spacing:0.06em;
+      text-transform:uppercase;
+      color:rgba(255,255,255,0.9);
+    }
+
+    .card p{
+      font-size:0.9rem;
+      color:rgba(226,232,240,0.7); /* transparent letters */
+      margin-bottom:16px;
+    }
+
+    .info{
+      font-size:0.88rem;
+      text-align:left;
+      margin-bottom:14px;
+    }
+    .info div{margin-bottom:8px;}
+
+    .info strong{
+      color:rgba(196,181,253,0.7);
+      font-size:0.75rem;
+      letter-spacing:0.16em;
+      text-transform:uppercase;
+      display:block;
+      margin-bottom:2px;
+    }
+
+    .info span{
+      color:rgba(241,245,249,0.78);
+    }
+
+    .social-row{
+      display:flex;
+      justify-content:center;
+      gap:10px;
+      margin-top:4px;
+    }
+
+    .social-row a{
+      width:32px;
+      height:32px;
+      border-radius:999px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:rgba(15,23,42,0.9);
+      background:rgba(226,232,240,0.85);
+      text-decoration:none;
+      font-size:0.9rem;
+      transition:transform .15s ease, background .15s ease, color .15s ease;
+    }
+
+    .social-row a:hover{
+      transform:translateY(-2px);
+      background:rgba(196,181,253,0.95);
+      color:#0f172a;
+    }
+
+    .small{
+      margin-top:10px;
+      font-size:0.74rem;
+      color:rgba(148,163,184,0.75);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- background video -->
+  <video class="bg-video" autoplay muted loop playsinline>
+    <source src="ending.mp4" type="video/mp4">
+  </video>
+ 
+
+  <div class="card">
+    <h1>Contact Petopia</h1>
+    <p>Quick details to reach the team for grooming or vet appointments.</p>
+
+    <div class="info">
+      <div>
+        <strong>Phone</strong>
+        <span>+91 98765 43210</span>
+      </div>
+      <div>
+        <strong>WhatsApp</strong>
+        <span>+91 90000 11122</span>
+      </div>
+      <div>
+        <strong>Email</strong>
+        <span>hello@petopia.example</span>
+      </div>
+      <div>
+        <strong>Address</strong>
+        <span>21 Pet Street, Anna Nagar, Chennai 600040</span>
+      </div>
+    </div>
+
+    <div class="social-row">
+      <a href="https://wa.me/919000011122" target="_blank"><i class="fab fa-whatsapp"></i></a>
+      <a href="https://instagram.com/petopia_dummy" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="https://facebook.com/petopia_dummy" target="_blank"><i class="fab fa-facebook-f"></i></a>
+      <a href="https://youtube.com/@petopia_dummy" target="_blank"><i class="fab fa-youtube"></i></a>
+    </div>
+
+    <div class="small">Replace with your real Petopia contact details.</div>
+  </div>
+</body>
+</html>

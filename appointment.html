@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Petopia – Book Appointment</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:"Poppins",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    }
+    body{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:radial-gradient(circle at top left,#61dafb,#8e54e9 45%,#fd5fd3);
+      color:#111827;
+    }
+    .card{
+      width:95%;
+      max-width:520px;
+      background:rgba(255,255,255,0.96);
+      border-radius:26px;
+      padding:24px 24px 20px;
+      box-shadow:0 22px 40px rgba(15,23,42,0.4);
+    }
+    h1{
+      font-size:1.6rem;
+      margin-bottom:6px;
+    }
+    p{
+      font-size:0.86rem;
+      color:#6b7280;
+      margin-bottom:16px;
+    }
+    form{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:12px;
+      font-size:0.8rem;
+    }
+    label{margin-bottom:2px;}
+    input,select,textarea{
+      width:100%;
+      margin-top:4px;
+      padding:8px 10px;
+      border-radius:10px;
+      border:1px solid #d1d5db;
+      font-size:0.86rem;
+      outline:none;
+    }
+    textarea{resize:vertical;min-height:60px;}
+    .full{grid-column:1/3;}
+    .actions{
+      grid-column:1/3;
+      margin-top:4px;
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+    }
+    button{
+      padding:10px 22px;
+      border-radius:999px;
+      border:none;
+      font-size:0.9rem;
+      font-weight:600;
+      cursor:pointer;
+    }
+    .btn-main{
+      background:linear-gradient(135deg,#3fd0ff,#ff34d2);
+      color:#fff;
+      box-shadow:0 10px 20px rgba(0,0,0,0.25);
+    }
+    .btn-back{
+      background:#e5e7eb;
+      color:#111827;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Book an Appointment</h1>
+    <p>Fill in your details and Petopia will confirm your appointment time.</p>
+
+    <form id="appointmentForm">
+      <div>
+        <label for="aName">Pet Parent Name</label>
+        <input id="aName" type="text" required>
+      </div>
+
+      <div>
+        <label for="aPet">Pet Name</label>
+        <input id="aPet" type="text" required>
+      </div>
+
+      <div>
+        <label for="aService">Service</label>
+        <select id="aService" required>
+          <option value="">Select service</option>
+          <option>Grooming</option>
+          <option>Veterinary</option>
+          <option>Dog Sitting</option>
+          <option>Healthy Meals</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="aType">Pet Type</label>
+        <select id="aType" required>
+          <option value="">Dog / Cat / Other</option>
+          <option>Dog</option>
+          <option>Cat</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="aDate">Preferred Date</label>
+        <input id="aDate" type="date" required>
+      </div>
+
+      <div>
+        <label for="aTime">Preferred Time</label>
+        <input id="aTime" type="time" required>
+      </div>
+
+      <div class="full">
+        <label for="aPhone">Phone Number</label>
+        <input id="aPhone" type="tel" required>
+      </div>
+
+      <div class="full">
+        <label for="aNotes">Notes (optional)</label>
+        <textarea id="aNotes"></textarea>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn-back" onclick="window.location.href='home.html'">
+          ⬅ Back to Home
+        </button>
+        <button type="submit" class="btn-main">
+          Confirm Appointment
+        </button>
+        <button class="cta-btn cta-primary" onclick="window.location.href='checkout.html'">
+  Proceed to Payment
+</button>
+
+      </div>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById('appointmentForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      alert('Thank you! Your appointment request has been submitted.');
+      this.reset();
+    });
+  </script>
+</body>
+</html>

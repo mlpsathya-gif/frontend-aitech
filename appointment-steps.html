@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Petopia – How to Book</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:"Poppins",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    }
+    body{
+      min-height:100vh;
+      background:radial-gradient(circle at top left,#61dafb,#8e54e9 45%,#fd5fd3);
+      color:#111827;
+    }
+    a{text-decoration:none;color:inherit;}
+
+    .page{
+      max-width:1100px;
+      margin:0 auto;
+      padding:24px 18px 50px;
+    }
+
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:22px;
+      color:#f9fafb;
+    }
+    .brand{
+      font-weight:800;
+      letter-spacing:0.1em;
+      font-size:1.1rem;
+    }
+    .back-btn{
+      padding:6px 14px;
+      border-radius:999px;
+      border:none;
+      cursor:pointer;
+      font-size:0.85rem;
+      background:#e5e7eb;
+      color:#111827;
+    }
+
+    .card{
+      background:rgba(255,255,255,0.97);
+      border-radius:26px;
+      padding:22px 20px 24px;
+      box-shadow:0 18px 36px rgba(15,23,42,0.4);
+    }
+
+    h1{
+      font-size:1.7rem;
+      margin-bottom:6px;
+    }
+    p.lead{
+      font-size:0.9rem;
+      color:#6b7280;
+      margin-bottom:18px;
+    }
+
+    /* LAYOUT: phone + steps */
+    .layout{
+      display:grid;
+      grid-template-columns:1.3fr 1.7fr;
+      gap:20px;
+      align-items:flex-start;
+    }
+    @media(max-width:900px){
+      .layout{grid-template-columns:1fr;}
+    }
+
+    /* PHONE MOCKUP */
+    .phone-wrap{
+      display:flex;
+      justify-content:center;
+    }
+    .phone{
+      width:260px;
+      max-width:100%;
+      border-radius:34px;
+      padding:10px;
+      background:linear-gradient(145deg,#111827,#4b5563);
+      box-shadow:0 22px 40px rgba(15,23,42,0.8);
+      position:relative;
+      overflow:hidden;
+      animation:floatPhone 5s ease-in-out infinite;
+    }
+    .phone::before{
+      content:"";
+      position:absolute;
+      top:6px;
+      left:50%;
+      transform:translateX(-50%);
+      width:60px;
+      height:5px;
+      border-radius:999px;
+      background:#111827;
+      opacity:0.7;
+    }
+    .phone-screen{
+      border-radius:26px;
+      overflow:hidden;
+      background:#000;
+    }
+    .phone-screen img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+
+    @keyframes floatPhone{
+      0%,100%{transform:translateY(0);}
+      50%{transform:translateY(-10px);}
+    }
+
+    /* STEP LIST */
+    .steps{
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+      font-size:0.85rem;
+    }
+    .step{
+      background:#f9fafb;
+      border-radius:18px;
+      padding:12px 12px 10px;
+      box-shadow:0 10px 18px rgba(15,23,42,0.16);
+      opacity:0;
+      transform:translateY(20px) scale(0.98);
+      animation:fadeUp 0.7s forwards;
+    }
+    .step:nth-child(1){animation-delay:0.1s;}
+    .step:nth-child(2){animation-delay:0.3s;}
+    .step:nth-child(3){animation-delay:0.5s;}
+    .step:nth-child(4){animation-delay:0.7s;}
+
+    @keyframes fadeUp{
+      to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+      }
+    }
+
+    .step-header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:4px;
+    }
+    .step-badge{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      width:26px;
+      height:26px;
+      border-radius:999px;
+      background:linear-gradient(135deg,#3fd0ff,#ff34d2);
+      color:#fff;
+      font-size:0.8rem;
+      font-weight:600;
+    }
+    .step-title{
+      font-weight:600;
+      font-size:0.95rem;
+    }
+    .step-body{
+      color:#6b7280;
+      margin-bottom:6px;
+    }
+    .step-tags{
+      display:flex;
+      flex-wrap:wrap;
+      gap:6px;
+      font-size:0.72rem;
+    }
+    .tag{
+      padding:3px 8px;
+      border-radius:999px;
+      background:#e5e7eb;
+      color:#111827;
+    }
+
+    /* simple hover transitions */
+    .step:hover{
+      transform:translateY(-4px) scale(1.02);
+      box-shadow:0 16px 28px rgba(15,23,42,0.24);
+      transition:all 0.2s ease-out;
+    }
+
+    /* bottom CTA */
+    .cta{
+      margin-top:18px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      align-items:center;
+      font-size:0.82rem;
+    }
+    .cta button{
+      padding:8px 18px;
+      border-radius:999px;
+      border:none;
+      cursor:pointer;
+      font-size:0.86rem;
+      font-weight:600;
+    }
+    .cta-primary{
+      background:linear-gradient(135deg,#3fd0ff,#ff34d2);
+      color:#fff;
+      box-shadow:0 12px 24px rgba(0,0,0,0.25);
+    }
+    .cta-secondary{
+      background:#e5e7eb;
+      color:#111827;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="brand">PETOPIA – BOOKING STEPS</div>
+      <button class="back-btn" onclick="window.location.href='home.html'">
+        ⬅ Back to Home
+      </button>
+    </header>
+
+    <div class="card">
+      <h1>How to Make an Appointment</h1>
+      <p class="lead">
+        Follow these simple steps on your mobile to book a grooming or vet visit at
+        Petopia. The phone preview shows what you will see on the screen.
+      </p>
+
+      <div class="layout">
+        <!-- PHONE PREVIEW -->
+        <div class="phone-wrap">
+          <div class="phone">
+            <div class="phone-screen">
+              <!-- Replace with a screenshot of your mobile appointment page -->
+<video autoplay muted loop playsinline style="width:100%;height:100%;object-fit:cover;">
+  <source src="success.mp4" type="video/mp4">
+</video>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- STEPS -->
+        <div class="steps">
+          <div class="step">
+            <div class="step-header">
+              <div class="step-title">Open Petopia &amp; tap “Book Appointment”</div>
+              <div class="step-badge">1</div>
+            </div>
+            <div class="step-body">
+              From the home page or header button, open the appointment screen on
+              your mobile. Choose whether you want grooming, vet visit, boarding or food delivery.
+            </div>
+            <div class="step-tags">
+              <span class="tag">Home → Book Appointment</span>
+              <span class="tag">Select service</span>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-header">
+              <div class="step-title">Fill pet &amp; parent details</div>
+              <div class="step-badge">2</div>
+            </div>
+            <div class="step-body">
+              Enter your name, pet name, pet type (dog / cat), location and contact
+              number so the Petopia team can reach you for confirmation.
+            </div>
+            <div class="step-tags">
+              <span class="tag">Name</span>
+              <span class="tag">Pet type</span>
+              <span class="tag">Phone</span>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-header">
+              <div class="step-title">Pick date &amp; time slot</div>
+              <div class="step-badge">3</div>
+            </div>
+            <div class="step-body">
+              Choose a convenient day and time. Available slots are highlighted. You
+              can also add notes like “nervous dog” or “senior pet”.
+            </div>
+            <div class="step-tags">
+              <span class="tag">Calendar</span>
+              <span class="tag">Time slots</span>
+              <span class="tag">Special notes</span>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-header">
+              <div class="step-title">Submit &amp; get confirmation</div>
+              <div class="step-badge">4</div>
+            </div>
+            <div class="step-body">
+              Tap “Confirm Appointment”. You will see a success message and receive
+              a call / WhatsApp from Petopia to finalize the visit.
+            </div>
+            <div class="step-tags">
+              <span class="tag">Confirm</span>
+              <span class="tag">WhatsApp / Call</span>
+              <span class="tag">Reminder before visit</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta">
+        <button class="cta-primary" onclick="window.location.href='appointment.html'">
+          Start Booking Now
+        </button>
+        <button class="cta-secondary" onclick="window.location.href='home.html'">
+          Back to Home
+        </button>
+        <span>Tip: Show this page during presentation to explain the full flow.</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

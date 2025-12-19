@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Petopia – Meet Our Pet Doctors</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:"Poppins",sans-serif;}
+    body{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);min-height:100vh;padding:20px 0;}
+    
+    .container{max-width:1200px;margin:0 auto;padding:0 20px;}
+    
+    .header{padding:60px 0;text-align:center;color:#fff;}
+    .header h1{font-size:2.8rem;margin-bottom:15px;text-shadow:0 4px 20px rgba(0,0,0,0.3);}
+    .header p{font-size:1.15rem;color:rgba(255,255,255,0.95);max-width:600px;margin:0 auto;}
+    
+    .section{margin:80px 0;}
+    .section h2{font-size:2.2rem;text-align:center;color:#fff;margin-bottom:50px;text-shadow:0 2px 10px rgba(0,0,0,0.2);}
+    
+    .team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(350px,1fr));gap:30px;}
+    
+    .card{background:rgba(255,255,255,0.95);border-radius:24px;padding:30px;box-shadow:0 20px 60px rgba(0,0,0,0.15);transition:all 0.3s ease;border:1px solid rgba(255,255,255,0.3);backdrop-filter:blur(10px);}
+    .card:hover{transform:translateY(-8px);box-shadow:0 30px 80px rgba(0,0,0,0.25);}
+    
+    .card-top{display:flex;gap:20px;align-items:center;margin-bottom:25px;}
+    .photo{width:85px;height:85px;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,0.2);}
+    .photo img{width:100%;height:100%;object-fit:cover;}
+    
+    .name{font-size:1.4rem;color:#1a202c;font-weight:700;margin-bottom:4px;}
+    .role{display:inline-block;background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;border-radius:30px;padding:8px 18px;font-size:0.95rem;font-weight:600;}
+    
+    .desc{font-size:1rem;color:#4a5568;line-height:1.7;margin-bottom:20px;}
+    
+    .skills{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px;}
+    .skill{background:#e6fffa;color:#059669;padding:8px 16px;border-radius:25px;font-size:0.9rem;font-weight:500;border:1px solid #ccfbf1;}
+    
+    .emergency-badge{position:absolute;top:-12px;right:20px;background:#ff4b6e;color:white;padding:8px 16px;border-radius:999px;font-size:0.85rem;font-weight:700;box-shadow:0 8px 25px rgba(255,75,110,0.4);z-index:10;}
+    .badge-orange{background:#f6ad55;}
+    .badge-teal{background:#38b2ac;}
+    
+    .book-btn{display:inline-block;background:linear-gradient(135deg,#10b981,#059669);color:white;padding:12px 24px;border-radius:999px;font-size:1rem;font-weight:600;text-decoration:none;text-align:center;transition:all 0.3s;box-shadow:0 8px 25px rgba(16,185,129,0.4);}
+    .book-btn:hover{transform:translateY(-2px);box-shadow:0 12px 35px rgba(16,185,129,0.6);}
+    
+    .doctor-card{position:relative;background:rgba(255,255,255,0.98);}
+    .doctor-card .card-top{margin-top:25px;}
+    
+    @media(max-width:768px){
+      .team-grid{grid-template-columns:1fr;gap:25px;}
+      .card-top{flex-direction:column;text-align:center;}
+      .header h1{font-size:2rem;}
+      .section h2{font-size:1.8rem;}
+      .emergency-badge{top:10px;right:15px;font-size:0.8rem;padding:6px 12px;}
+      .book-btn{width:100%;padding:14px;}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    
+    <!-- HEADER -->
+    <div class="header">
+      <h1>👨‍⚕️ Meet Our Pet Doctors</h1>
+      <p>Expert veterinarians available 24/7 for emergencies, vaccines, dental care & more</p>
+    </div>
+
+    <!-- PET DOCTORS WITH WORKING BUTTONS -->
+    <section class="section">
+      <h2>🚨 Our Pet Doctors</h2>
+      <div class="team-grid">
+        
+        <div class="card doctor-card">
+          <div class="emergency-badge">24/7 Available</div>
+          <div class="card-top">
+            <div class="photo">
+              <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=600&q=80" alt="Dr Kavya">
+            </div>
+            <div>
+              <h3 class="name">Dr. Kavya Menon</h3>
+              <p class="role">Emergency Vet • BVSc & AH</p>
+            </div>
+          </div>
+          <p class="desc">Dog & cat emergency specialist. Handles accidents, poisoning, fractures, seizures and critical surgeries 24/7.</p>
+          <div class="skills">
+            <span class="skill">🐶 Dog Emergencies</span>
+            <span class="skill">🐱 Cat Trauma</span>
+            <span class="skill">⚡ 24/7 Surgery</span>
+          </div>
+          <a href="tel:+919894567890" class="book-btn">🚨 Emergency Call Now</a>
+        </div>
+
+        <div class="card doctor-card">
+          <div class="emergency-badge badge-orange">Skin & Vaccine Expert</div>
+          <div class="card-top">
+            <div class="photo">
+              <img src="https://www.doctorsgallery.com/doctor_images/11740635698.jpg" alt="Dr Arjun">
+            </div>
+            <div>
+              <h3 class="name">Dr. Arjun Roy</h3>
+              <p class="role">Dermatology • MVSc</p>
+            </div>
+          </div>
+          <p class="desc">Pet skin allergies, infections, mange, ear infections and complete vaccination programs for puppies & kittens.</p>
+          <div class="skills">
+            <span class="skill">🐕 Skin Allergies</span>
+            <span class="skill">🩺 Vaccines</span>
+            <span class="skill">👂 Ear Infections</span>
+          </div>
+          <a href="https://wa.me/919894567890?text=Hi%20Dr%20Arjun,%20need%20vaccine%20appointment" class="book-btn">💉 Book Vaccine</a>
+        </div>
+
+        <div class="card doctor-card">
+          <div class="emergency-badge badge-teal">Ortho & Dental</div>
+          <div class="card-top">
+            <div class="photo">
+              <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=600&q=80" alt="Dr Riya">
+            </div>
+            <div>
+              <h3 class="name">Dr. Riya Thomas</h3>
+              <p class="role">Orthopedics & Dental</p>
+            </div>
+          </div>
+          <p class="desc">Fracture treatment, joint problems, dental cleaning, teeth extraction and pet physiotherapy specialist.</p>
+          <div class="skills">
+            <span class="skill">🦴 Fractures</span>
+            <span class="skill">🦷 Dental Care</span>
+            <span class="skill">💪 Physiotherapy</span>
+          </div>
+          <a href="tel:+919894567891" class="book-btn">🦷 Book Dental Checkup</a>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+</body>
+</html>

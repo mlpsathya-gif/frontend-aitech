@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfect 3D Book - 50 Pages Ready</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); 
+            font-family: 'Georgia', 'Times New Roman', serif; 
+            height: 100vh; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center; 
+            overflow: hidden;
+            user-select: text;
+        }
+        
+        /* FIXED VISIBLE CONTROLS */
+        .controls {
+            position: fixed; 
+            top: 20px; 
+            left: 50%; 
+            transform: translateX(-50%); 
+            z-index: 9999; 
+            display: flex; 
+            gap: 15px; 
+            padding: 15px;
+        }
+        .btn {
+            background: linear-gradient(145deg, #ff6b6b, #ee5a52); 
+            color: white; 
+            border: none; 
+            padding: 15px 30px; 
+            border-radius: 50px; 
+            font-size: 18px; 
+            font-weight: bold; 
+            cursor: pointer; 
+            box-shadow: 0 10px 30px rgba(238,90,82,0.4); 
+            transition: all 0.3s;
+        }
+        .btn:hover { 
+            transform: translateY(-3px); 
+            box-shadow: 0 15px 40px rgba(238,90,82,0.6); 
+        }
+        .page-info { 
+            background: rgba(0,0,0,0.9); 
+            color: white; 
+            padding: 15px 30px; 
+            border-radius: 50px; 
+            font-weight: bold; 
+            font-size: 18px;
+        }
+
+        /* PERFECT CENTERED 3D BOOK */
+        .book-container { 
+            width: 950px; 
+            height: 650px; 
+            position: relative; 
+            perspective: 3000px; 
+            margin: 100px auto;
+        }
+        .book { 
+            position: relative; 
+            width: 100%; 
+            height: 100%; 
+            transform-style: preserve-3d; 
+            transition: transform 1.2s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        
+        /* SPINE & PAGES */
+        .spine {
+            position: absolute;
+            left: 0;
+            width: 40px;
+            height: 100%;
+            background: linear-gradient(90deg, #8B4513, #A0522D, #D2691E);
+            transform: translateZ(-20px);
+            border-radius: 5px 0 0 5px;
+            box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+        }
+        
+        .page-stack {
+            position: absolute;
+            right: 0;
+            width: 455px;
+            height: 100%;
+            transform-origin: left;
+            transition: transform 1.2s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        
+        .page {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, #fdf8ed 0%, #f9f5e8 100%);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            padding: 60px 50px;
+            box-sizing: border-box;
+            font-size: 17px;
+            line-height: 1.8;
+            color: #2c3e50;
+            transform-origin: left;
+            overflow: hidden;
+        }
+        
+        /* LEFT & RIGHT PAGES PROPER */
+        .left-page { 
+            left: 455px; 
+            transform: rotateY(-180deg); 
+            background: linear-gradient(180deg, #fffbf5 0%, #f8f6f0 100%);
+            text-align: right;
+        }
+        .right-page { left: 455px; }
+        
+        /* PROFESSIONAL BOOK TYPOGRAPHY */
+        .cover {
+            background: linear-gradient(145deg, #667eea 0%, #764ba2 30%, #f093fb 70%, #f5576c 100%);
+            color: white;
+            text-align: center;
+            font-weight: bold;
+        }
+        .cover h1 { font-size: 44px; margin: 150px 0 20px; letter-spacing: 2px; text-shadow: 2px 2px 8px rgba(0,0,0,0.5); }
+        .cover .subtitle { font-size: 20px; margin-bottom: 60px; opacity: 0.95; }
+        
+        .chapter-title { 
+            font-size: 28px; 
+            margin: 50px 0 30px; 
+            color: #34495e; 
+            border-bottom: 3px solid #3498db; 
+            padding-bottom: 15px;
+            font-weight: bold;
+        }
+        
+        .page-number { 
+            position: absolute; 
+            bottom: 40px; 
+            font-size: 14px; 
+            color: #95a5a6; 
+            font-style: italic; 
+            font-weight: bold;
+        }
+        .left-page .page-number { right: 50px; }
+        .right-page .page-number { left: 50px; }
+        
+        .flipped { transform: rotateY(-180deg); }
+        
+        @media (max-width: 1000px) {
+            .book-container { width: 90vw; height: 70vh; }
+            .page { font-size: 15px; padding: 40px 30px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- FIXED VISIBLE CONTROLS -->
+    <div class="controls">
+        <button class="btn" onclick="prevPage()">⬅️ முந்தைய பக்கம்</button>
+        <div class="page-info" id="pageInfo">பக்கம் 1-2 / 50</div>
+        <button class="btn" onclick="nextPage()">அடுத்த பக்கம் ➡️</button>
+    </div>
+    
+    <div class="book-container">
+        <div class="book" id="book">
+            <div class="spine"></div>
+        </div>
+    </div>
+
+    <script>
+        const totalPages = 50;
+        let currentPage = 0;
+        
+        // YOUR CONTENT WILL GO HERE - 50 EMPTY PAGES READY
+        const pages = Array(totalPages).fill(`
+            <div style="text-align: center; padding-top: 250px; color: #bdc3c7; font-style: italic;">
+                உங்கள் உள்ளடக்கத்தை இங்கே பேஸ்ட் செய்யுங்கள்<br>
+                (Copy paste your content here)<br>
+                <small>Page ${index + 1}</small>
+            </div>
+        `);
+        
+        // SPECIAL PAGES
+        pages[0] = `
+            <div class="cover">
+                <h1>உங்கள் புத்தகத்தின் பெயர்<br>YOUR BOOK TITLE</h1>
+                <div class="subtitle">உங்கள் சப்டைட்டில்<br>Your Subtitle Here</div>
+                <div style="font-size:18px; margin-top: 50px;">ஆசிரியர்: உங்கள் பெயர்<br>Author: Your Name</div>
+            </div>
+        `;
+        
+        pages[1] = `
+            <div style="text-align: center; padding-top: 200px;">
+                <h1 style="font-size: 38px; color: #2c3e50; margin-bottom: 30px;">உங்கள் புத்தகம்</h1>
+                <p style="font-size: 20px; color: #7f8c8d; margin-bottom: 50px;">முழு உள்ளடக்கம் தயார்</p>
+                <p>வெளியீடு: 2025</p>
+            </div>
+        `;
+
+        const book = document.getElementById('book');
+        
+        function buildBook() {
+            book.innerHTML = '<div class="spine"></div>';
+            
+            for(let i = 0; i < totalPages; i += 2) {
+                const pageStack = document.createElement('div');
+                pageStack.className = 'page-stack';
+                pageStack.style.zIndex = totalPages - i;
+                
+                // LEFT PAGE
+                const leftPage = document.createElement('div');
+                leftPage.className = 'page left-page';
+                leftPage.innerHTML = pages[i] || '<p style="padding-top:250px;text-align:center;color:#bdc3c7;">வெற்று பக்கம்</p><div class="page-number"></div>';
+                
+                // RIGHT PAGE  
+                const rightPage = document.createElement('div');
+                rightPage.className = 'page right-page';
+                rightPage.innerHTML = pages[i+1] || '<p style="padding-top:250px;text-align:center;color:#bdc3c7;">வெற்று பக்கம்</p><div class="page-number"></div>';
+                
+                pageStack.appendChild(leftPage);
+                pageStack.appendChild(rightPage);
+                book.appendChild(pageStack);
+            }
+            updateDisplay();
+        }
+        
+        function updateDisplay() {
+            document.getElementById('pageInfo').textContent = `பக்கம் ${currentPage + 1}-${Math.min(currentPage + 2, totalPages)} / ${totalPages}`;
+            
+            document.querySelectorAll('.page-stack').forEach((stack, index) => {
+                if(index <= currentPage / 2) {
+                    stack.classList.add('flipped');
+                } else {
+                    stack.classList.remove('flipped');
+                }
+            });
+        }
+        
+        function nextPage() {
+            if(currentPage < totalPages - 2) {
+                currentPage += 2;
+                updateDisplay();
+            }
+        }
+        
+        function prevPage() {
+            if(currentPage > 0) {
+                currentPage -= 2;
+                updateDisplay();
+            }
+        }
+        
+        // Drag, Keyboard, Touch support
+        let isDragging = false, startX = 0;
+        book.addEventListener('mousedown', (e) => {
+            isDragging = true; startX = e.clientX;
+        });
+        document.addEventListener('mousemove', (e) => {
+            if(!isDragging) return;
+            if(startX - e.clientX > 80) { nextPage(); isDragging = false; }
+            else if(e.clientX - startX > 80) { prevPage(); isDragging = false; }
+        });
+        document.addEventListener('mouseup', () => isDragging = false);
+        
+        document.addEventListener('keydown', (e) => {
+            if(e.key === 'ArrowRight' || e.key === ' ') nextPage();
+            if(e.key === 'ArrowLeft') prevPage();
+        });
+        
+        let touchStartX = 0;
+        book.addEventListener('touchstart', (e) => touchStartX = e.touches[0].clientX);
+        book.addEventListener('touchend', (e) => {
+            const endX = e.changedTouches[0].clientX;
+            if(touchStartX - endX > 80) nextPage();
+            if(endX - touchStartX > 80) prevPage();
+        });
+        
+        buildBook();
+    </script>
+</body>
+</html>
