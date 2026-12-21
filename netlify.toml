@@ -1,0 +1,6 @@
+# Plain static site: the HTML, CSS, JS and image files at the repository root
+# are served as-is. There is no package.json or framework, so no build command
+# or Node version is needed.
+[build]
+  publish = "."
+  command = ""
